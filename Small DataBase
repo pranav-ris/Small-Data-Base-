@@ -1,0 +1,57 @@
+//DataBase 
+#include<stdio.h>
+struct animal
+{
+    char name[20];
+    int age;
+    char type[20];
+};
+void main()
+{
+    printf("WELCOME to your Database ! \n");
+    int n;
+    printf("Enter number of animals : \n");
+    scanf("%d",&n);
+    struct animal arr[n];
+    printf("Enter The details of Each Animal \n");
+    for(int i = 0; i<n;i++ )
+    {
+        printf("Enter name : ");
+        scanf("%s",arr[i].name);
+        printf("Enter age in months : ");
+        scanf("%d",&arr[i].age);
+        printf("Enter Animal Type : ");
+        scanf("%s",arr[i].type);
+    }
+    //print the original data base
+    printf("The Data entered by You is as Follows : \n");
+    printf("Sr.No.\tName \t Age \tAnimal Type \n ");
+   for(int i = 0; i<n;i++ )
+    {
+        printf(" %d\t\t %s \t\t %dM\t %s \n ", i+1,arr[i].name,arr[i].age,arr[i].type);
+        
+       
+    }
+    //sorting the array according to age
+    for(int i=0;i<n-1;i++)
+    {
+        for(int j=0;j<n-i-1;j++)
+        {
+            if(arr[j].age<arr[j+1].age)
+            {
+            struct animal temp = arr[j];
+            arr[j]=arr[j+1];
+            arr[j+1]=temp;
+            }
+        }
+    }
+     printf("The Data After Sorting : \n");
+     printf("Sr.No.\tName \t Age \tAnimal Type \n ");
+   for(int i = 0; i<n;i++ )
+    {
+        printf(" %d\t\t %s \t\t %dM\t %s \n ", i+1,arr[i].name,arr[i].age,arr[i].type);
+        
+       
+    }
+}
+
